@@ -15,23 +15,20 @@ HomeHub is checked every 5 minutes. Tasks without a due date are not shown, and 
 ## Before you start
 
 - A HomeHub account with a home set up.
-- Home Assistant 2026.10 or newer.
-- Home Assistant must be able to reach your HomeHub address.
+- Home Assistant 2026.11 or newer (2026.10 works too, using HACS or the manual install).
+- Home Assistant must be able to reach your HomeHub site.
 
 ## 1. Install
 
-### Option A: HACS (recommended)
+### Option A: Marketplace (recommended)
 
-You need [HACS](https://hacs.xyz/) installed first.
+1. Go to **Settings > Marketplace**. Accept the warning if it's your first time.
+2. Choose **Add from link** (top right).
+3. Enter `https://github.com/jakesCT/HomeHub` and choose **Add**. Sign in to GitHub if asked (a free account is enough).
+4. Open **HomeHub** in the list and choose **Install**.
+5. Restart Home Assistant.
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jakesCT&repository=HomeHub&category=integration)
-
-Use the button above, or:
-
-1. Open **HACS**, then the three-dot menu > **Custom repositories**.
-2. Add `https://github.com/jakesCT/HomeHub` with type **Integration**.
-3. Search for **HomeHub** and download it.
-4. Restart Home Assistant.
+On 2026.10, open **HACS** instead and add the same address under **Custom repositories** with type **Integration**.
 
 ### Option B: Manual
 
@@ -39,21 +36,21 @@ Use the button above, or:
 2. Copy the `custom_components/homehub` folder into `config/custom_components/` in Home Assistant (the Samba share or File editor add-ons work for this).
 3. Restart Home Assistant.
 
-## 2. Create a key in HomeHub
+## 2. Create a connection code in HomeHub
 
 1. Sign in to HomeHub and select your home.
-2. Open **Home Assistant** and choose **Create key**.
-3. Copy the key and the HomeHub address. The key is shown only once.
+2. Open **Home Assistant** and choose **Create code**.
+3. Copy the code. It is shown only once.
 
-The key only lets Home Assistant see that home's dated tasks and tick them off.
+The code holds the site address and a private key. It only lets Home Assistant see that home's dated tasks and tick them off, so treat it like a password.
 
 ## 3. Connect
 
 1. In Home Assistant go to **Settings > Devices & services > Add integration**.
 2. Search for **HomeHub**.
-3. Enter the HomeHub address (for example `http://192.168.1.50:8101`) and the key.
+3. Paste the connection code.
 
-Repeat with another key to add a second home.
+Repeat with another code to add a second home. If the site address changes, create a new code, then choose **Reconfigure** on the HomeHub entry.
 
 ## Optional: daily phone alert
 
@@ -80,7 +77,7 @@ actions:
 | Problem | Fix |
 |---|---|
 | HomeHub isn't in the Add integration list | Restart Home Assistant, then refresh your browser. |
-| "Could not reach HomeHub" | Check the address and port, and that a firewall isn't blocking Home Assistant. |
-| "That key was not accepted" | Create a new key in HomeHub and paste all of it. |
-| Home Assistant asks for a new key | The old one was removed in HomeHub. Create another. |
+| "Could not reach HomeHub" | Check the site opens in a browser. The HomeHub admin may need to correct the site address. |
+| "That code was not accepted" | Create a new code and paste all of it. |
+| Home Assistant asks for a new code | The old one was removed in HomeHub. Create another. |
 | A task is missing | Give it a due date in HomeHub. |

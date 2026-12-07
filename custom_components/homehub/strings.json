@@ -3,22 +3,34 @@
     "step": {
       "user": {
         "title": "Connect to HomeHub",
-        "description": "In HomeHub open Home Assistant and create a key.",
-        "data": { "url": "HomeHub address", "api_key": "Key" }
+        "description": "In HomeHub open Home Assistant, create a connection code and paste it here.",
+        "data": {
+          "code": "Connection code"
+        }
       },
       "reauth_confirm": {
-        "title": "New HomeHub key needed",
-        "data": { "api_key": "Key" }
+        "title": "New HomeHub code needed",
+        "data": {
+          "code": "Connection code"
+        }
+      },
+      "reconfigure": {
+        "title": "Update HomeHub connection",
+        "data": {
+          "code": "Connection code"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Could not reach HomeHub at that address.",
-      "invalid_auth": "That key was not accepted.",
-      "wrong_home": "That key belongs to a different home."
+      "invalid_code": "That doesn't look like a connection code. Paste the whole code.",
+      "cannot_connect": "Could not reach HomeHub.",
+      "invalid_auth": "That code was not accepted.",
+      "wrong_home": "That code belongs to a different home."
     },
     "abort": {
       "already_configured": "This home is already connected.",
-      "reauth_successful": "Key updated."
+      "reauth_successful": "Connection updated.",
+      "reconfigure_successful": "Connection updated."
     }
   }
 }
