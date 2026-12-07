@@ -103,3 +103,7 @@ To update the integration, open **HomeHub** under **Settings > Marketplace**, ch
 | "That code was not accepted" | Create a new code and paste all of it. |
 | Home Assistant asks for a new code | The old one was removed in HomeHub. Create another. |
 | A task is missing | Give it a due date in HomeHub. |
+
+## Release notes
+
+See [Releases](https://github.com/jakesCT/HomeHub/releases) or [CHANGELOG.md](CHANGELOG.md).
