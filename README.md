@@ -1,6 +1,6 @@
 # HomeHub for Home Assistant
 
-Connect [Home Assistant](https://www.home-assistant.io/) to your home in HomeHub to see maintenance tasks, tick them off and get reminders.
+Connect [Home Assistant](https://www.home-assistant.io/) to your home in HomeHub to see maintenance tasks, tick them off, get reminders and be warned about storms.
 
 ## What you get
 
@@ -9,6 +9,7 @@ Connect [Home Assistant](https://www.home-assistant.io/) to your home in HomeHub
 | Maintenance (to-do list) | Your dated tasks. Ticking one off logs it in HomeHub. |
 | Overdue maintenance (sensor) | Number of overdue tasks, listed in its `tasks` attribute. |
 | Maintenance due soon (sensor) | Number of tasks due in the next 7 days. |
+| Storm alerts (sensor) | Number of weather events to get ready for. The `summary` and `storms` attributes list them and what is still to do. Needs HomeHub 0.10.0 and a town set for the home. |
 
 HomeHub is checked every 5 minutes. Tasks without a due date are not shown, and tasks can only be added or edited in HomeHub.
 
@@ -42,7 +43,7 @@ On 2026.10, open **HACS** instead and add the same address under **Custom reposi
 2. Open **Home Assistant** and choose **Create code**.
 3. Copy the code. It is shown only once.
 
-The code holds the site address and a private key. It only lets Home Assistant see that home's dated tasks and tick them off, so treat it like a password.
+The code holds the site address and a private key. It only lets Home Assistant see that home's dated tasks and storm alerts, and tick tasks off, so treat it like a password.
 
 ## 3. Connect
 
@@ -71,6 +72,27 @@ actions:
       title: Home maintenance overdue
       message: "{{ state_attr('sensor.homehub_my_house_overdue_maintenance', 'tasks') | join(', ') }}"
 ```
+
+## Optional: storm phone alert
+
+```yaml
+alias: HomeHub storm alert
+triggers:
+  - trigger: state
+    entity_id: sensor.homehub_my_house_storm_alerts
+    attribute: summary
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.homehub_my_house_storm_alerts
+    above: 0
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      title: Weather to get ready for
+      message: "{{ state_attr('sensor.homehub_my_house_storm_alerts', 'summary') }}"
+```
+
+To update the integration, open **HomeHub** under **Settings > Marketplace**, choose **Update**, then restart Home Assistant.
 
 ## Troubleshooting
 
