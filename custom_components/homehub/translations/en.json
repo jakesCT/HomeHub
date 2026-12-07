@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to HomeHub",
+        "description": "In HomeHub open Home Assistant and create a key.",
+        "data": { "url": "HomeHub address", "api_key": "Key" }
+      },
+      "reauth_confirm": {
+        "title": "New HomeHub key needed",
+        "data": { "api_key": "Key" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach HomeHub at that address.",
+      "invalid_auth": "That key was not accepted.",
+      "wrong_home": "That key belongs to a different home."
+    },
+    "abort": {
+      "already_configured": "This home is already connected.",
+      "reauth_successful": "Key updated."
+    }
+  }
+}
