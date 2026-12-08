@@ -32,5 +32,24 @@
       "reauth_successful": "Connection updated.",
       "reconfigure_successful": "Connection updated."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Send readings to HomeHub",
+        "description": "Choose what HomeHub is told. Everything is off until you turn it on.",
+        "data": {
+          "leaks": "Water leak sensors",
+          "batteries": "Low batteries",
+          "battery_threshold": "Count a battery as low below",
+          "run_entities": "Count run hours for"
+        },
+        "data_description": {
+          "leaks": "Every moisture sensor. A leak makes a task and alerts the people on this home.",
+          "batteries": "Every battery sensor. A low one makes a task.",
+          "run_entities": "A sensor that already reports hours, or a switch, fan, thermostat or on/off sensor whose time on will be added up."
+        }
+      }
+    }
   }
 }

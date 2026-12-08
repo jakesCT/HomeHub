@@ -37,5 +37,8 @@ class HomeHubClient:
             raise HomeHubError("That address is not a HomeHub site")
         return data
 
+    async def sensors(self, data):
+        await self._request("POST", "/sensors", json=data)
+
     async def done(self, task_id, due):
         await self._request("POST", f"/tasks/{task_id}/done", json={"due": due})

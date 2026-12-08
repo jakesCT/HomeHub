@@ -1,10 +1,13 @@
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow
+from homeassistant.config_entries import ConfigFlow, OptionsFlowWithReload
+from homeassistant.core import callback
+from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import AuthError, HomeHubClient, HomeHubError
-from .const import DOMAIN
+from .const import (CONF_BATTERIES, CONF_LEAKS, CONF_RUN_ENTITIES, CONF_THRESHOLD, DEFAULT_THRESHOLD,
+                    DOMAIN)
 
 SCHEMA = vol.Schema({vol.Required("code"): str})
 
@@ -18,8 +21,33 @@ def parse_code(code):
     return None
 
 
+OPTIONS = vol.Schema({
+    vol.Required(CONF_LEAKS, default=False): selector.BooleanSelector(),
+    vol.Required(CONF_BATTERIES, default=False): selector.BooleanSelector(),
+    vol.Required(CONF_THRESHOLD, default=DEFAULT_THRESHOLD): vol.All(
+        selector.NumberSelector(selector.NumberSelectorConfig(
+            min=5, max=50, step=1, unit_of_measurement="%", mode=selector.NumberSelectorMode.BOX)),
+        vol.Coerce(int)),
+    vol.Optional(CONF_RUN_ENTITIES, default=[]): selector.EntitySelector(selector.EntitySelectorConfig(
+        multiple=True, domain=["sensor", "binary_sensor", "switch", "fan", "input_boolean", "climate"])),
+})
+
+
+class HomeHubOptionsFlow(OptionsFlowWithReload):
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        return self.async_show_form(
+            step_id="init", data_schema=self.add_suggested_values_to_schema(OPTIONS, self.config_entry.options))
+
+
 class HomeHubConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return HomeHubOptionsFlow()
 
     async def _check(self, url, key):
         """Return (data, error)."""

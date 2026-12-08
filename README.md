@@ -1,6 +1,6 @@
 # HomeHub for Home Assistant
 
-Connect [Home Assistant](https://www.home-assistant.io/) to your home in HomeHub to see maintenance tasks, tick them off, get reminders and be warned about storms.
+Connect [Home Assistant](https://www.home-assistant.io/) to your home in HomeHub to see maintenance tasks, tick them off, get reminders and be warned about storms. It can also tell HomeHub about water leaks, low batteries and run hours.
 
 ## What you get
 
@@ -43,7 +43,7 @@ On 2026.10, open **HACS** instead and add the same address under **Custom reposi
 2. Open **Home Assistant** and choose **Create code**.
 3. Copy the code. It is shown only once.
 
-The code holds the site address and a private key. It only lets Home Assistant see that home's dated tasks and storm alerts, and tick tasks off, so treat it like a password.
+The code holds the site address and a private key. It only lets Home Assistant see that home's dated tasks and storm alerts, tick tasks off and send sensor readings, so treat it like a password.
 
 ## 3. Connect
 
@@ -52,6 +52,19 @@ The code holds the site address and a private key. It only lets Home Assistant s
 3. Paste the connection code.
 
 Repeat with another code to add a second home. If the site address changes, create a new code, then choose **Reconfigure** on the HomeHub entry.
+
+## Optional: leaks, batteries and run hours
+
+Needs HomeHub 0.28.0 or newer. Nothing is sent until you turn it on.
+
+1. In Home Assistant go to **Settings > Devices & services > HomeHub** and choose **Configure**.
+2. Turn on what you want:
+   - **Water leak sensors** (every `moisture` binary sensor). A leak makes a task and HomeHub alerts the people on the home at once.
+   - **Low batteries** (every `battery` sensor, below the level you set). A low one makes a task, ticked off when it reads normal again.
+   - **Count run hours for** the equipment you pick. Sensors that report hours are used as they are. For a switch, fan, thermostat or on/off sensor, the time it is on is added up from now.
+3. For run hours, open **Home Assistant** in HomeHub and say which task is due after how many hours.
+
+Readings are sent every 5 minutes, and a leak straight away. A sensor that goes offline changes nothing. These alerts depend on your internet connection and both systems running, so keep any siren or shut-off valve automation you have.
 
 ## Optional: daily phone alert
 
